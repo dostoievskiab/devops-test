@@ -259,7 +259,10 @@ monitoring    prometheus-prometheus-node-exporter                  ClusterIP    
 ```
 Com isso conseguimos acessar a aplicação via o endereço `a556c2e57004241abbb35b125801869a-943777168.us-east-1.elb.amazonaws.com`.
 
-⚠️ Eu não tive tempo de finalizar a implatação do Github Actions.
+E podemos monitora-lo no Grafana:
+![alt text](docs/imgs/11.png)
+
+⚠️ Eu não implementei o Github Actions.
 
 ## Bibliografia
 Segue os links dos sites que utilizei para me ajudar nesse desafio:
