@@ -1,0 +1,106 @@
+Projetos/ilia-test-devops/app took 14.1s …
+➜ k create ns app
+namespace/app created
+
+Projetos/ilia-test-devops/app on 🐳 v28.3.2 …
+➜ k apply -f deployment.yaml -n app
+deployment.apps/devopstest-app created
+service/devopstest-app-lb-svc created
+
+Projetos/ilia-test-devops/app took 2.2s …
+➜ k get pods -A
+NAMESPACE     NAME                                                     READY   STATUS    RESTARTS   AGE
+app           devopstest-app-6d57fd75d-4sf4c                           1/1     Running   0          4s
+app           devopstest-app-6d57fd75d-nnnpb                           0/1     Pending   0          4s
+app           devopstest-app-6d57fd75d-s9v7m                           0/1     Pending   0          4s
+kube-system   aws-node-6rnfh                                           2/2     Running   0          3h7m
+kube-system   aws-node-7glz6                                           2/2     Running   0          3h7m
+kube-system   aws-node-crftk                                           2/2     Running   0          168m
+kube-system   aws-node-fn79w                                           2/2     Running   0          3h7m
+kube-system   aws-node-jx465                                           2/2     Running   0          3h7m
+kube-system   aws-node-r6vzp                                           2/2     Running   0          168m
+kube-system   aws-node-z5w9b                                           2/2     Running   0          3h7m
+kube-system   aws-node-zxxdp                                           2/2     Running   0          3h7m
+kube-system   coredns-6b9575c64c-brg52                                 1/1     Running   0          3h12m
+kube-system   coredns-6b9575c64c-qcbr9                                 1/1     Running   0          3h12m
+kube-system   kube-proxy-5pzk9                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-9zcd7                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-bcqqp                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-hjwvl                                         1/1     Running   0          168m
+kube-system   kube-proxy-knwlh                                         1/1     Running   0          168m
+kube-system   kube-proxy-qbx8f                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-rw7s5                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-s2dw6                                         1/1     Running   0          3h7m
+monitoring    alertmanager-prometheus-kube-prometheus-alertmanager-0   2/2     Running   0          3h3m
+monitoring    prometheus-grafana-5d8f8df89f-dnmc8                      3/3     Running   0          3h3m
+monitoring    prometheus-kube-prometheus-operator-9945dc645-xjfvq      1/1     Running   0          3h3m
+monitoring    prometheus-kube-state-metrics-75dff79b9f-b97dj           1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-kube-prometheus-prometheus-0       2/2     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-5qcsb                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-6vk7m                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-9765k                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-fck9p                1/1     Running   0          168m
+monitoring    prometheus-prometheus-node-exporter-fnhpg                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-hmfn2                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-s5kbt                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-ss5jp                1/1     Running   0          168m
+
+Projetos/ilia-test-devops/app …
+➜ k get pods -A
+NAMESPACE     NAME                                                     READY   STATUS    RESTARTS   AGE
+app           devopstest-app-6d57fd75d-4sf4c                           1/1     Running   0          10s
+app           devopstest-app-6d57fd75d-nnnpb                           0/1     Pending   0          10s
+app           devopstest-app-6d57fd75d-s9v7m                           0/1     Pending   0          10s
+kube-system   aws-node-6rnfh                                           2/2     Running   0          3h7m
+kube-system   aws-node-7glz6                                           2/2     Running   0          3h7m
+kube-system   aws-node-crftk                                           2/2     Running   0          168m
+kube-system   aws-node-fn79w                                           2/2     Running   0          3h7m
+kube-system   aws-node-jx465                                           2/2     Running   0          3h7m
+kube-system   aws-node-r6vzp                                           2/2     Running   0          168m
+kube-system   aws-node-z5w9b                                           2/2     Running   0          3h7m
+kube-system   aws-node-zxxdp                                           2/2     Running   0          3h7m
+kube-system   coredns-6b9575c64c-brg52                                 1/1     Running   0          3h12m
+kube-system   coredns-6b9575c64c-qcbr9                                 1/1     Running   0          3h12m
+kube-system   kube-proxy-5pzk9                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-9zcd7                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-bcqqp                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-hjwvl                                         1/1     Running   0          168m
+kube-system   kube-proxy-knwlh                                         1/1     Running   0          168m
+kube-system   kube-proxy-qbx8f                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-rw7s5                                         1/1     Running   0          3h7m
+kube-system   kube-proxy-s2dw6                                         1/1     Running   0          3h7m
+monitoring    alertmanager-prometheus-kube-prometheus-alertmanager-0   2/2     Running   0          3h3m
+monitoring    prometheus-grafana-5d8f8df89f-dnmc8                      3/3     Running   0          3h3m
+monitoring    prometheus-kube-prometheus-operator-9945dc645-xjfvq      1/1     Running   0          3h3m
+monitoring    prometheus-kube-state-metrics-75dff79b9f-b97dj           1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-kube-prometheus-prometheus-0       2/2     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-5qcsb                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-6vk7m                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-9765k                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-fck9p                1/1     Running   0          168m
+monitoring    prometheus-prometheus-node-exporter-fnhpg                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-hmfn2                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-s5kbt                1/1     Running   0          3h3m
+monitoring    prometheus-prometheus-node-exporter-ss5jp                1/1     Running   0          168m
+
+Projetos/ilia-test-devops/app …
+➜ k get svc -A
+NAMESPACE     NAME                                                 TYPE           CLUSTER-IP       EXTERNAL-IP                                                              PORT(S)                        AGE
+app           devopstest-app-lb-svc                                LoadBalancer   172.20.207.25    a556c2e57004241abbb35b125801869a-943777168.us-east-1.elb.amazonaws.com   80:30317/TCP                   16s
+default       kubernetes                                           ClusterIP      172.20.0.1       <none>                                                                   443/TCP                        3h14m
+kube-system   eks-extension-metrics-api                            ClusterIP      172.20.195.15    <none>                                                                   443/TCP                        3h14m
+kube-system   kube-dns                                             ClusterIP      172.20.0.10      <none>                                                                   53/UDP,53/TCP,9153/TCP         3h12m
+kube-system   prometheus-kube-prometheus-coredns                   ClusterIP      None             <none>                                                                   9153/TCP                       3h3m
+kube-system   prometheus-kube-prometheus-kube-controller-manager   ClusterIP      None             <none>                                                                   10257/TCP                      3h3m
+kube-system   prometheus-kube-prometheus-kube-etcd                 ClusterIP      None             <none>                                                                   2381/TCP                       3h3m
+kube-system   prometheus-kube-prometheus-kube-proxy                ClusterIP      None             <none>                                                                   10249/TCP                      3h3m
+kube-system   prometheus-kube-prometheus-kube-scheduler            ClusterIP      None             <none>                                                                   10259/TCP                      3h3m
+kube-system   prometheus-kube-prometheus-kubelet                   ClusterIP      None             <none>                                                                   10250/TCP,10255/TCP,4194/TCP   3h3m
+monitoring    alertmanager-operated                                ClusterIP      None             <none>                                                                   9093/TCP,9094/TCP,9094/UDP     3h3m
+monitoring    prometheus-grafana                                   LoadBalancer   172.20.142.207   a9de32ffb497241e69d8c24a3a04c1ce-293031891.us-east-1.elb.amazonaws.com   80:30739/TCP                   3h3m
+monitoring    prometheus-kube-prometheus-alertmanager              ClusterIP      172.20.29.48     <none>                                                                   9093/TCP,8080/TCP              3h3m
+monitoring    prometheus-kube-prometheus-operator                  ClusterIP      172.20.33.81     <none>                                                                   443/TCP                        3h3m
+monitoring    prometheus-kube-prometheus-prometheus                ClusterIP      172.20.117.196   <none>                                                                   9090/TCP,8080/TCP              3h3m
+monitoring    prometheus-kube-state-metrics                        ClusterIP      172.20.223.185   <none>                                                                   8080/TCP                       3h3m
+monitoring    prometheus-operated                                  ClusterIP      None             <none>                                                                   9090/TCP                       3h3m
+monitoring    prometheus-prometheus-node-exporter                  ClusterIP      172.20.11.183    <none>                                                                   9100/TCP                       3h3m

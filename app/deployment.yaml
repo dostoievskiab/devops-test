@@ -1,0 +1,34 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: devopstest-app-lb-svc
+spec:
+  selector:
+    app: devopstest-app
+  ports:
+    - protocol: "TCP"
+      port: 80
+      targetPort: 5000
+  type: LoadBalancer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devopstest-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: devopstest-app
+  template:
+    metadata:
+      labels:
+        app: devopstest-app
+    spec:
+      containers:
+        - name: devopstest-app
+          image: 576096284891.dkr.ecr.us-east-1.amazonaws.com/devopstest:latest
+          imagePullPolicy: Always # Should not be used in production
+          ports:
+            - containerPort: 5000
